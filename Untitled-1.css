@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f2b56a;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.bar {
+  width: 6px;
+  height: 90px;
+  background: #e6f6ff;
+  border-radius: 10px;
+  transform: scaleY(0);
+  transition: transform 1.2s ease;
+}
+
+.bar.show {
+  transform: scaleY(1);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 64px;
+  font-weight: 800;
+  color: #3f45ff;
+}
+
+.word {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 1s ease;
+}
+
+.word.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart {
+  font-size: 64px;
+  margin: 0 10px;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* انفجار */
+.explode {
+  animation: explode 0.6s ease forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
